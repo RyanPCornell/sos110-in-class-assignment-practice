@@ -3,7 +3,7 @@
 A nine-slide web deck for the Practice Assignment (Module 1): a one-page system
 diagram of a biome.
 
-**Live:** https://ryanpcornell.github.io/sos110-module-1-group-assignment/
+**Live:** https://ryanpcornell.github.io/sos110-in-class-assignment-practice/
 
 1. Title
 2. Announcements, with the live attendance roll call on the `?host` copy
