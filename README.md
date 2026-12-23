@@ -1,26 +1,24 @@
-# SOS 110 — Module 1 Group Assignment: Map a Biome as a System
+# SOS 110 · Practice Assignment: Map a Biome as a System
 
-A four-slide web deck for the in-class hand-off of the Module 1 group assignment
-(the Ecosystem Approach / Web of Life one-page system diagram).
+A nine-slide web deck for the Practice Assignment (Module 1): a one-page system
+diagram of a biome.
 
 **Live:** https://ryanpcornell.github.io/sos110-module-1-group-assignment/
 
-1. **Title**
-2. **Announcements** — upcoming assignments, plus a live attendance roll call the
-   instructor runs from the `?host` copy of the deck.
-3. **The assignment**, set as a course handout — objective, the three instruction
-   steps, and the submission requirements.
-4. **★ Module 1 SET Builder** — a drag-and-drop sandbox for building the diagram
-   the assignment asks for: pick one of nine biomes and record its vegetation,
-   precipitation and temperature; drag in social, ecological, trophic and
-   technical components (or a blank "Custom…" piece, and double-click anything to
-   rename it); join trophic levels with ⚡ energy arrows and everything else with
-   + / − causal arrows; watch the feedback loops it finds; shock it; write the
-   sustainability lens, the explanation and the AI credit; then **Save as PDF**
-   for the Canvas submission.
+1. Title
+2. Announcements, with the live attendance roll call on the `?host` copy
+3. The assignment sheet
+4. Choose a biome
+5. What your diagram needs
+6. Arrows and feedback loops
+7. Before you submit
+8. How to use the SET Builder (video)
+9. The Module 1 SET Builder
 
-Everything is self-contained — no build step, no dependencies, no media folder.
-The only external requests are Google Fonts.
+The `?host` copy also shows the day's in-class code, which students enter in the builder.
+
+No build step. The only external requests are Google Fonts, Firebase, and the video on the
+SET Builder site.
 
 ## Running it in class
 Open the live link. Press <kbd>→</kbd> / <kbd>space</kbd> or click to advance;
