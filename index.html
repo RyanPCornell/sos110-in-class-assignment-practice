@@ -736,6 +736,15 @@ a.ag-url:hover{border-bottom-color:var(--accent);}
 .bd-ui{font-family:'Inter',sans-serif; font-weight:700; font-size:.94em; color:var(--forest);}
 .bd-i b.pos{color:#2f7d4f; font-weight:900;} .bd-i b.neg{color:#A4373A; font-weight:900;}
 
+/* the in-class code box beside "Your name" (inclass_code.py) */
+/* the example menu gives up the room the code box takes, so Save as PDF stays on the first line at 1440 */
+.bd-toolbar .bd-preset{width:11rem; max-width:11rem;}
+.bd-toolbar .bd-name{width:8.4rem;} .bd-toolbar .bd-who{width:6.6rem;} .bd-toolbar .bd-code{width:6.2rem;}
+.bd-code{width:6.2rem; text-transform:uppercase; letter-spacing:.04em; font-weight:700;}
+.bd-code::placeholder{text-transform:none; letter-spacing:0; font-weight:500;}
+.bd-code.ok{border-color:#2f7d4f !important; background:#eef7f0; color:#1f5e3a;}
+.bd-code.bad{border-color:#c0703a !important; background:#fdf3ec;}
+
 /* ═══ review_kit: Save / Open / Undo, the saved line, the confirm box ═══ */
 .rk-file{display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin-bottom:.45rem;}
 .rk-file .bd-btn{padding:.28rem .55rem; font-size:.72rem;}
@@ -750,6 +759,20 @@ a.ag-url:hover{border-bottom-color:var(--accent);}
 .rk-pdfkey th{font-size:clamp(.7rem,1.04vw,.8rem);}
 .rk-ilink{color:var(--forest-mid); font-family:'Inter',sans-serif; font-weight:700; font-size:.92em;
   text-decoration:underline; text-underline-offset:.15em;}
+
+/* the daily in-class code, ?host copy only (inclass_code.py) */
+.ic-code{position:fixed; top:.6rem; left:50%; transform:translateX(-50%); z-index:60; display:flex; align-items:baseline;
+  gap:.55rem; padding:.32rem .9rem; border:1px solid rgba(26,60,52,.22); border-radius:999px; background:rgba(255,255,255,.94);
+  box-shadow:0 4px 14px rgba(20,40,34,.12); cursor:pointer; font-family:'Inter',sans-serif;}
+.ic-code span{font-size:.6rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:#3d6b5c;}
+.ic-code b{font:900 1.2rem 'Inter',sans-serif; letter-spacing:.07em; color:#1A3C34;}
+.ic-codebig{position:fixed; inset:0; z-index:61; background:rgba(14,32,28,.88); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:1rem; color:#fff; font-family:'Inter',sans-serif; cursor:pointer; text-align:center;}
+.ic-codebig[hidden]{display:none;}
+.ic-codebig span{font-size:clamp(.9rem,1.6vw,1.2rem); font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:#a9d6c6;}
+.ic-codebig b{font:900 clamp(3rem,11vw,9rem) 'Inter',sans-serif; letter-spacing:.06em; line-height:1;}
+.ic-codebig i{font-style:normal; font-size:clamp(.9rem,1.6vw,1.2rem); color:#d7e7e1;}
+.ic-codebig em{font-family:'Merriweather',serif; font-style:italic; font-size:clamp(.85rem,1.4vw,1.05rem); color:#cfe0da; max-width:44ch; margin-top:.4rem;}
 
 
 /* announcements / upcoming assignments */
@@ -891,6 +914,36 @@ a.ag-url:hover{border-bottom-color:var(--accent);}
     <div class="ti-tag">SOS 110 &nbsp;&middot;&nbsp; Building a Sustainable World</div>
   </div>
   <div class="footer"></div>
+<script>(function(){
+  if(!new URLSearchParams(location.search).has('host') || document.querySelector('.ic-code')) return;
+  function icCode(d){
+      var W=['SAGUARO','MESQUITE','OCOTILLO','CHOLLA','PALOVERDE','CREOSOTE','JAVELINA','ROADRUNNER',
+        'GILA','HAWK','COYOTE','QUAIL','MONSOON','ARROYO','CANYON','MESA','BUTTE','TORTOISE','BOBCAT',
+        'CACTUS','YUCCA','AGAVE','IRONWOOD','SYCAMORE','COTTONWOOD','WILLOW','HERON','FALCON','OWL',
+        'WREN','LIZARD','BEETLE','SPRING','RIVER','DELTA','DUNE','BASIN','RIDGE','CLOUD','THUNDER',
+        'RAIN','SUNSET','DAWN','EMBER','CEDAR','JUNIPER','PINYON','ASPEN','POPPY','LUPINE','SAGE',
+        'FERN','MOSS','LICHEN','CORAL','OTTER','BISON','ELK','LARK'];
+      var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), str='sos110|attend|'+key+'|ocotillo', h=2166136261;
+      for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+      h=h>>>0; return W[h%W.length]+'-'+(10+Math.floor(h/W.length)%90); }
+    function icNorm(c){ return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+    function icCodeMatch(c,days){ var t=icNorm(c); if(!t) return null; var d=new Date();
+      for(var i=0;i<=days;i++){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i); if(icNorm(icCode(x))===t) return x; }
+      return null; }
+    function icDayLabel(d){ return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}); }
+  var b=document.createElement('button'), big=document.createElement('div');
+  b.type='button'; b.className='ic-code'; b.title='Click to show the code full-screen';
+  big.className='ic-codebig'; big.hidden=true;
+  big.innerHTML='<span>Today&rsquo;s in-class code</span><b></b><i></i><em>Type it into the In-class code box in the builder. It prints on your PDF.</em>';
+  function paint(){ var d=new Date(), c=icCode(d);
+    b.innerHTML='<span>In-class code</span><b>'+c+'</b>';
+    big.querySelector('b').textContent=c; big.querySelector('i').textContent=icDayLabel(d); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); big.hidden=!big.hidden; });
+  big.addEventListener('click',function(){ big.hidden=true; });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') big.hidden=true; });
+  document.body.appendChild(b); document.body.appendChild(big); document.body.classList.add('ic-host');
+  paint(); setInterval(paint,60000);   /* a deck left open past midnight rolls over to the new day */
+})();</script>
 </section>
 <section class="slide" data-type="announce" style="--accent:#2D6A4F" data-at-id="m1-assign-attendance" data-at-chapter="SOS 110 — Module 1 Group Assignment">
   <div class="slide-inner col">
@@ -1024,9 +1077,9 @@ a.ag-url:hover{border-bottom-color:var(--accent);}
       </div>
       <div class="bs-check">
         <div class="w3-h">Your PDF includes</div>
-        <ul class="w3-inc bs-inc"><li><b>Metadata:</b> the title of your work and your name, at the top</li><li><b>The Diagram:</b> your mapped system: the biome band, the food chain, and the arrows between all three systems</li><li><b>Explanation:</b> what your diagram is showing, in your own words, plus your sustainability lens</li><li><b>AI credit:</b> which specific parts were AI-assisted, or a note that you used none</li></ul>
+        <ul class="w3-inc bs-inc"><li><b>Metadata:</b> the title of your work, your name and the in-class code from the screen, at the top</li><li><b>The Diagram:</b> your mapped system: the biome band, the food chain, and the arrows between all three systems</li><li><b>Explanation:</b> what your diagram is showing, in your own words, plus your sustainability lens</li><li><b>AI credit:</b> which specific parts were AI-assisted, or a note that you used none</li></ul>
         <p class="bs-p bs-own"><b>Every student</b> uploads their own copy to Canvas before the deadline. It counts as
-          your attendance for the day.</p>
+          your attendance for the day, so the in-class code has to match.</p>
       </div>
       <div class="bs-pdf">
         <div class="w3-h">Saving the PDF</div>
@@ -1073,6 +1126,7 @@ a.ag-url:hover{border-bottom-color:var(--accent);}
       <div class="bd-toolbar">
         <input class="bd-name" data-name type="text" maxlength="42" placeholder="Title of your work…" aria-label="Title of your work">
         <input class="bd-name bd-who" data-author type="text" maxlength="42" placeholder="Your name" aria-label="Your name">
+        <input class="bd-name bd-code" data-code type="text" maxlength="40" placeholder="In-class code" aria-label="In-class code, from the screen in class" title="The code shown on the screen in class" spellcheck="false" autocomplete="off" autocapitalize="characters">
         <div class="bd-modes" role="group" aria-label="Tool">
           <button class="bd-mode active" type="button" data-mode="move" title="Drag components around">✋ Move</button>
           <button class="bd-mode" type="button" data-mode="link" title="Drag from one component to another to connect them">➜ Connect</button>
@@ -1805,6 +1859,34 @@ a.ag-url:hover{border-bottom-color:var(--accent);}
         lWhy=wrap.querySelector('[data-lenswhy]'),   lHow=wrap.querySelector('[data-lenshow]'),
         aiEl=wrap.querySelector('[data-ai]'),        noAi=wrap.querySelector('[data-noai]'),
         nameEl=wrap.querySelector('[data-name]'),    whoEl=wrap.querySelector('[data-author]');
+    var codeEl=wrap.querySelector('[data-code]');
+
+    function icCode(d){
+      var W=['SAGUARO','MESQUITE','OCOTILLO','CHOLLA','PALOVERDE','CREOSOTE','JAVELINA','ROADRUNNER',
+        'GILA','HAWK','COYOTE','QUAIL','MONSOON','ARROYO','CANYON','MESA','BUTTE','TORTOISE','BOBCAT',
+        'CACTUS','YUCCA','AGAVE','IRONWOOD','SYCAMORE','COTTONWOOD','WILLOW','HERON','FALCON','OWL',
+        'WREN','LIZARD','BEETLE','SPRING','RIVER','DELTA','DUNE','BASIN','RIDGE','CLOUD','THUNDER',
+        'RAIN','SUNSET','DAWN','EMBER','CEDAR','JUNIPER','PINYON','ASPEN','POPPY','LUPINE','SAGE',
+        'FERN','MOSS','LICHEN','CORAL','OTTER','BISON','ELK','LARK'];
+      var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), str='sos110|attend|'+key+'|ocotillo', h=2166136261;
+      for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+      h=h>>>0; return W[h%W.length]+'-'+(10+Math.floor(h/W.length)%90); }
+    function icNorm(c){ return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+    function icCodeMatch(c,days){ var t=icNorm(c); if(!t) return null; var d=new Date();
+      for(var i=0;i<=days;i++){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i); if(icNorm(icCode(x))===t) return x; }
+      return null; }
+    function icDayLabel(d){ return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}); }
+    function icMatch(){ var c=codeEl? String(codeEl.value||'').trim() : ''; return c? icCodeMatch(c,21) : null; }
+    /* colours the box and returns the checklist detail; called from analyse() */
+    function icPaint(){ if(!codeEl) return ''; var c=String(codeEl.value||'').trim(), m=icMatch();
+      codeEl.classList.toggle('ok',!!m); codeEl.classList.toggle('bad',!!c && !m);
+      codeEl.title= !c? 'The code shown on the screen in class' : m? 'Matches the code for '+icDayLabel(m) : 'Not recognized: check the code on the screen';
+      return !c? ' (enter the code from the screen)' : m? '' : ' (code not recognized)'; }
+    /* the PDF line: the canonical spelling and its day when it matches */
+    function icPrint(){ var c=codeEl? String(codeEl.value||'').trim() : '', m=icMatch();
+      return !c? ' &middot; <span style="color:#a4373a">no in-class code</span>' : m?
+        ' &middot; In-class code <strong>'+icCode(m)+'</strong> ('+icDayLabel(m)+')' :
+        ' &middot; In-class code &ldquo;'+pesc(c)+'&rdquo; <span style="color:#a4373a">(not recognized)</span>'; }
     function fv(e){ return e ? (e.value||'').trim() : ''; }
     function biomeLabel(){ return bSel && bSel.value ? bSel.options[bSel.selectedIndex].text : ''; }
 
@@ -1855,7 +1937,7 @@ a.ag-url:hover{border-bottom-color:var(--accent);}
         {ok:!!fv(lHow), t:'Potential solutions proposed'},
         {ok:!!fv(explEl), t:'Explanation of the diagram written'},
         {ok:!!(fv(aiEl)||(noAi&&noAi.checked)), t:'Generative-AI use declared'},
-        {ok:!!(fv(nameEl)&&fv(whoEl)), t:'Title and your name entered'}
+        {ok:!!(fv(nameEl)&&fv(whoEl)&&icMatch()), t:'Title, your name and the in-class code'+icPaint()}
       ];
       var checks=sysChecks.concat(asgChecks);
       function tally(a){ return a.filter(function(c){return c.ok;}).length+'/'+a.length; }
@@ -1930,7 +2012,7 @@ a.ag-url:hover{border-bottom-color:var(--accent);}
       analyse();
     }
     if(bSel) bSel.addEventListener('change',seedBiome);
-    [bVeg,bPre,bTmp,lName,lWhy,lHow,aiEl,explEl,nameEl,whoEl].forEach(function(e){
+    [bVeg,bPre,bTmp,lName,lWhy,lHow,aiEl,explEl,nameEl,whoEl,codeEl].forEach(function(e){
       if(e) e.addEventListener('input',analyse); });
     [lKind,noAi].forEach(function(e){ if(e) e.addEventListener('change',analyse); });
 
@@ -2231,7 +2313,7 @@ a.ag-url:hover{border-bottom-color:var(--accent);}
         '<header class="pc-head">'+
           '<div class="pc-kicker">SOS 110 &middot; Module 1 Group Assignment &middot; The Ecosystem Approach</div>'+
           '<h1>'+pesc(title)+'</h1>'+
-          '<div class="pc-meta">'+(who?'<strong>'+pesc(who)+'</strong> &middot; ':'')+when+'</div>'+
+          '<div class="pc-meta">'+(who?'<strong>'+pesc(who)+'</strong> &middot; ':'')+when+icPrint()+'</div>'+
         '</header>'+
         bio+
         '<figure class="pc-fig">'+diagramSVG()+
